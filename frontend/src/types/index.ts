@@ -4,6 +4,7 @@ export interface Patient {
   age?: number
   sex?: string
   activity_level?: string
+  goal?: string
   created_at?: string
 }
 

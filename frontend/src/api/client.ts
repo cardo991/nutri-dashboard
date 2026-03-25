@@ -11,6 +11,7 @@ export const patientsApi = {
   list: () => api.get('/patients/'),
   create: (data: { name: string; age?: number; sex?: string }) => api.post('/patients/', data),
   get: (id: number) => api.get(`/patients/${id}`),
+  update: (id: number, data: Record<string, unknown>) => api.patch(`/patients/${id}`, data),
   delete: (id: number) => api.delete(`/patients/${id}`),
 }
 

@@ -9,6 +9,8 @@ import SomatotypeChart from '../components/SomatotypeChart'
 import ClassificationsPanel from '../components/ClassificationsPanel'
 import EvolutionChart from '../components/EvolutionChart'
 import UploadPDFModal from '../components/UploadPDFModal'
+import GoalSelector from '../components/GoalSelector'
+import InsightsPanel from '../components/InsightsPanel'
 import { patientsApi, measurementsApi } from '../api/client'
 import { Patient, MeasurementRecord } from '../types'
 
@@ -20,6 +22,7 @@ export default function PatientPage() {
   const [loading, setLoading] = useState(true)
   const [showUpload, setShowUpload] = useState(false)
   const [showMeasSelect, setShowMeasSelect] = useState(false)
+  const [goalKey, setGoalKey] = useState(0)
 
   const load = async () => {
     if (!id) return
@@ -133,6 +136,18 @@ export default function PatientPage() {
           </div>
 
           <div className="space-y-4">
+            {/* Goal + Insights row */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <GoalSelector
+                patientId={patient.id}
+                currentGoal={patient.goal}
+                onUpdated={(g) => { setPatient(p => p ? { ...p, goal: g } : p); setGoalKey(k => k + 1) }}
+              />
+              <div className="lg:col-span-2">
+                <InsightsPanel patientId={patient.id} goalSet={!!patient.goal} key={goalKey} />
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <BodyMassChart measurement={selected} />
               <ScoreZChart measurement={selected} />
